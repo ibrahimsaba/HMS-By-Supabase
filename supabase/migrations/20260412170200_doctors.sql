@@ -32,3 +32,9 @@ create trigger trg_doctors_updated_at
 
 create index idx_doctors_user_id on public.doctors(user_id);
 create index idx_doctors_department_id on public.doctors(department_id);
+
+alter table public.doctors
+alter column user_id set not null;
+
+alter table public.doctors
+add constraint uq_doctors_user_id unique (user_id);
