@@ -1,0 +1,26 @@
+# ============================================================
+# Supabase
+# ============================================================
+supabase/.env.local
+supabase/functions/.env
+supabase/.branches
+supabase/.temp
+
+# ============================================================
+# Angular
+# ============================================================
+/node_modules
+/dist
+/.angular
+/src/environments/environment.prod.ts
+
+# ============================================================
+# General
+# ============================================================
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+Thumbs.db
+.vscode/settings.json

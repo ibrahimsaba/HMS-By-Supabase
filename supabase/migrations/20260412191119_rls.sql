@@ -1,0 +1,15 @@
+alter table public.profiles enable row level security;
+alter table public.departments enable row level security;
+alter table public.doctors enable row level security;
+alter table public.patients enable row level security;
+alter table public.doctor_availability enable row level security;
+alter table public.appointments enable row level security;
+alter table public.medical_records enable row level security;
+alter table public.prescriptions enable row level security;
+alter table public.prescriptions_items enable row level security;
+alter table public.medical_records_attachments enable row level security;
+alter table public.bills enable row level security;
+alter table public.bill_items enable row level security;
+alter table public.payments enable row level security;
+alter table public.notifications enable row level security;
+alter table public.audit_logs enable row level security;
