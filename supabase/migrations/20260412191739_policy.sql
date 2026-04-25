@@ -226,3 +226,34 @@ using (true);
 create policy "Doctor Availability: public read"
 on public.doctor_availability for select
 using (true);
+
+
+
+-- -----------------------------------------------------------
+-- doctor profiles --anyone can see doctor profiles
+-- -----------------------------------------------------------
+CREATE POLICY "public can view doctor profile basics"
+ON public.profiles
+FOR SELECT
+USING (
+  id IN (SELECT user_id FROM public.doctors)
+);
+-- -----------------------------------------------------------
+-- 
+-- -----------------------------------------------------------
+-- 1. ارجع الصلاحيات زي ما كانت
+GRANT SELECT ON public.profiles TO anon;
+GRANT SELECT ON public.profiles TO authenticated;
+
+-- 2. عمل view بتظهر بس الأعمدة المسموح بيها للدكاترة
+CREATE OR REPLACE VIEW public.doctor_profiles AS
+SELECT 
+  p.id,
+  p.full_name,
+  p.avatar_url
+FROM public.profiles p
+WHERE p.id IN (SELECT user_id FROM public.doctors);
+
+-- 3. ادي صلاحية للـ view بس
+GRANT SELECT ON public.doctor_profiles TO anon;
+GRANT SELECT ON public.doctor_profiles TO authenticated;

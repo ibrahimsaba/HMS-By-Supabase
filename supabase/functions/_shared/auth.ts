@@ -4,10 +4,18 @@ import { UnauthorizedError, ForbiddenError } from "./errors.ts"
 export type UserRole = 
   "admin" | "doctor" | "nurse" | "receptionist" | "patient"
 
+export const USER_ROLES: UserRole[] = [
+  "admin",
+  "doctor",
+  "nurse",
+  "receptionist",
+  "patient",
+]
 export interface AuthUser {
   id: string
   role: UserRole
 }
+
 
 export const requireAuth = async (req: Request): Promise<AuthUser> => {
   const supabase = createUserClient(req)

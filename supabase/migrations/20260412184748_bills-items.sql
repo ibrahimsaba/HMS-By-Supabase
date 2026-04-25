@@ -31,3 +31,17 @@ on public.bill_items(bill_id);
 
 create index idx_bill_items_item_type
 on public.bill_items(item_type);
+
+-- services table
+create table public.services (
+  id          uuid primary key default gen_random_uuid(),
+  name        text not null,
+  description text,
+  price       numeric(10,2) not null,
+  is_active   boolean default true,
+  created_at  timestamptz default now()
+);
+
+-- appointments table يحتاج service_id
+alter table public.appointments
+  add column if not exists service_id uuid references public.services(id);
